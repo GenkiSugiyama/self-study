@@ -46,11 +46,14 @@ workbook/
 - `/review-me` は `workbook/` の差分をレビューします
 - 例外: 面接対策のアルゴリズム問題だけは、今までどおり `interview/algorithms/*/problems.go` を直接書き換えて `go test` で採点します
 
-## レビューの仕組み（準備中）
+## レビューの仕組み
 
-- `/review-me`: 自分のコードを、テーマごとの「レビュー観点チェックリスト」に沿ってレビューしてもらう skill
-- [review-log.md](review-log.md)（観点帳）: 受けた指摘を 1 件 1 行で貯める。段階 3・4 で、自分のチェックリストとして使う
-- `shadow-review/`: 職場のマージ済みの PR を読み、自分のコメントと実際のレビューを比べる練習の手順
+- **`/review-me`**: `workbook/` に書いたコードや解答をレビューしてもらう skill（[.claude/skills/review-me/](.claude/skills/review-me/SKILL.md)）
+  - 例: `/review-me frontend/01_astro`。引数がなければ、`workbook/` の変更を対象にします
+  - 最初は直し方を見せず、「どこが・なぜ問題か」とヒントだけを返します。直して再実行しても直っていないとき、または「答えを見せて」と言ったときに答えを出します
+- **[review-log.md](review-log.md)（観点帳）**: 受けた指摘を 1 件 1 行で貯めます。7 日後・30 日後に復習し、段階 3・4 では自分のチェックリストとして使います
+- **[docs/review-comments.md](docs/review-comments.md)**: レビューコメントの書き方（重大度のラベル、「何が・なぜ・どうする」）
+- **[shadow-review/](shadow-review/)**: 職場のマージ済みの PR を読み、自分のコメントと実際のレビューを比べる練習の手順
 
 ## このリポジトリは公開されています
 
