@@ -5,51 +5,93 @@
 
 ## このリポジトリについて
 
-- 目的: Go で技術面接の対策をするための自己学習教材
-  - 対象: コーディングテスト、ライブコーディング、技術知識の質疑、システム設計
-- 学習者: **アルゴリズムをほぼ初めて学ぶ人**。言語は Go のみ
-- 教材の形式: **解説 + 問題 + テスト + 模範解答**。学習者は `go test` で自分の解答を採点します
+- 目的: バックエンド（Go）を軸に、**書けて、レビューできる**エンジニアになるための自己学習教材
+- 3 つのトラック（週の目安は合計 5 時間）
+  | トラック | ディレクトリ | 目的 | 週の目安 |
+  | --- | --- | --- | --- |
+  | Go の実務 | `go-api/` | 小さな Web API を章ごとに育て、書く力とレビューする力をつける | 2h |
+  | 面接対策 | `interview/` | アルゴリズム、ライブコーディング、技術質疑、システム設計 | 1h |
+  | フロントエンドのレビュー | `frontend/` | TypeScript / React / Next.js / Astro / Vue のコードをレビューできる力をつける | 2h |
+- 学習者: バックエンドの経験がある。フロントエンドのキャッチアップはまだ浅いので、**基礎から段階を踏む**
 - 文章はすべて**日本語**で書きます。コード中の識別子は英語です
 
 ## 作業ルール（必ず守る）
 
 1. **変更する前に作業計画を提示し、ユーザーの確認を取る**
-   - 作るテーマ、問題の一覧（名前・難易度・狙う計算量）、作るファイル、変更する既存ファイルを示す
+   - 作るテーマ、問題・課題の一覧、作るファイル、変更する既存ファイルを示す
 2. **1回の作業（1 PR）では1テーマだけ作る**。小さく段階的に進める
 3. **`main` から作業ブランチを切る**（例: `feature/02-two-pointers`）。`main` に直接コミットしない
 4. 不明点があれば作業を止めて質問する
 5. 指示されていないファイルは変更しない。`.env` は読まない・触らない
 6. テストをスキップしない（`t.Skip` を使わない）
-7. 作業が終わったら、ユーザーに `/clear` を勧める
+7. **`workbook/` は学習者のものなので、変更しない**（読むのはよい）
+8. **このリポジトリは公開されている。** 職場のコード、PR の内容、社内の名前・サービス名・リポジトリ名を、どのファイルにも書かない。
+   実務の例が必要なときは、「CMS のデータを静的配信するマーケティングサイト」のような一般的な形にする
+9. 作業が終わったら、ユーザーに `/clear` を勧める
 
 ## ディレクトリ構成
 
 ```
 .
-├── AGENTS.md                ← このファイル
-├── CLAUDE.md                ← AGENTS.md を読み込むだけ
-├── README.md                ← 使い方・学習ロードマップ・進捗チェック表
-├── go.mod                   ← module self-study（Go 1.24）
-├── algorithms/
-│   └── NN_topic/            ← アルゴリズムのテーマ（NN は 2桁の番号）
-│       ├── README.md        ← 解説
-│       ├── problems.go      ← 学習者が埋める空の関数
-│       ├── problems_test.go ← 採点用のテスト
-│       └── solutions/
-│           └── solutions.go ← 模範解答
-├── live-coding/README.md
-├── go-knowledge/README.md   ← 準備中（目次のみ）
-└── system-design/README.md  ← 準備中（目次のみ）
+├── AGENTS.md          ← このファイル
+├── CLAUDE.md          ← AGENTS.md を読み込むだけ
+├── README.md          ← 全体像（3 トラック、週の配分、5 つの段階、workbook の使い方）
+├── review-log.md      ← 観点帳（学習者が受けた指摘を貯める）
+├── go.mod             ← module self-study（Go 1.24）。interview/ のアルゴリズムが使う
+├── go-api/            ← Go の実務トラック（準備中）
+├── frontend/          ← フロントエンドのトラック。作る前に frontend/PLAN.md を読む
+├── interview/         ← 面接トラック
+│   ├── README.md      ← 使い方・ロードマップ・進捗チェック表
+│   ├── algorithms/NN_topic/
+│   │   ├── README.md        ← 解説
+│   │   ├── problems.go      ← 学習者が埋める空の関数
+│   │   ├── problems_test.go ← 採点用のテスト
+│   │   └── solutions/solutions.go ← 模範解答
+│   ├── live-coding/README.md
+│   ├── tech-talk/README.md      ← 準備中（目次のみ）
+│   └── system-design/README.md  ← 準備中（目次のみ）
+├── shadow-review/     ← 影のレビューの手順（準備中）
+└── workbook/          ← 学習者の解答と実装（エージェントは変更しない）
 ```
 
-**お手本:** `algorithms/00_complexity/` と `algorithms/01_array_hashmap/`。
-新しいテーマはこの2つと**同じ形式・同じトーン**で作ってください。
+## 全トラック共通の考え方
 
-## アルゴリズムのテーマを追加する手順
+### 5 つの段階
+
+Go の実務とフロントエンドの各テーマは、次の 5 段階で組み立てます（詳しくはトップの `README.md`）。
+
+0. 読んで動かす → 1. なぞって書く → 2. 書いてレビューを受ける → 3. 観点つきで読む → 4. 自力でレビューする
+
+- 各段階の終わりに「次に進む目安」を書く
+- 最初の数テーマは段階 0〜2 だけ作り、段階 3・4 は後から足す
+- **段階ごとのファイルの形式は、最初の教材 `frontend/00_ts` を作るときにユーザーと決めて確定させる**。それまでは独自に形式を決めない
+
+### レビュー観点
+
+各テーマの解説の最後に「レビュー観点チェックリスト」を置きます（`/review-me` が基準にするため）。
+次の観点を、そのテーマに関係する範囲で入れます。
+
+- 正しさ、保守性
+- セキュリティ（例: XSS、公開される環境変数、SQL インジェクション）
+- パフォーマンス、アクセシビリティ、SEO（フロントエンド）
+- テスト（テストがない・的外れ）
+
+段階 3 の題材の一部には、AI が生成したコードを使います（鵜呑みにせずに読む練習のため）。
+
+### 学習者の解答の置き場所
+
+学習者の解答と実装は `workbook/` に置きます。教材の問題文には「解答は `workbook/<トラック>/<テーマ>/` に書く」と明記してください。
+**例外:** 面接トラックのアルゴリズム問題だけは、学習者が `problems.go` を直接書き換えて採点します。
+エージェントは、既存の `problems.go` の関数本体と、`interview/README.md` の進捗チェック欄の印を変更しないでください。
+
+## 面接トラック: アルゴリズムのテーマを追加する手順
+
+**お手本:** `interview/algorithms/00_complexity/` と `interview/algorithms/01_array_hashmap/`。
+新しいテーマはこの2つと**同じ形式・同じトーン**で作ってください。
 
 ### 1. 番号とテーマを決める
 
-トップの `README.md` にある「学習ロードマップ」の「予定」から、**次の番号を順に**作るのが基本です。
+`interview/README.md` にある「学習ロードマップ」の「予定」から、**次の番号を順に**作るのが基本です。
 ディレクトリ名は `NN_snake_case`（例: `02_two_pointers`）です。
 ディレクトリ名は数字で始まるので、**パッケージ名は別に決めます**（英小文字のみ、例: `twopointers`）。
 
@@ -123,7 +165,7 @@ func runWithin[T any](limit time.Duration, f func() T) (T, bool) {
 
 ### 6. 既存ファイルを更新する
 
-トップの `README.md` を次のように更新します。
+`interview/README.md` を次のように更新します。
 
 - 「学習ロードマップ」の表で、そのテーマの状態を `✅ 作成済み` にし、ディレクトリへのリンクを付ける
 - 「進捗チェック」に、そのテーマの問題を `- [ ] 関数名` の形で追加する
@@ -139,7 +181,7 @@ gofmt -l . && go vet ./...
 
 ```bash
 # 2. 空の問題では、テストがすべて失敗すること（コンパイルエラーではなく FAIL になること）
-go test ./algorithms/NN_topic/
+go test ./interview/algorithms/NN_topic/
 ```
 
 ```bash
@@ -149,8 +191,8 @@ DIR=NN_topic PKG=パッケージ名
 TMP=$(mktemp -d)
 cp go.mod "$TMP/"
 mkdir "$TMP/$DIR"
-cp "algorithms/$DIR/solutions/solutions.go" "$TMP/$DIR/"
-sed "s/^package $PKG\$/package solutions/" "algorithms/$DIR/problems_test.go" > "$TMP/$DIR/solutions_test.go"
+cp "interview/algorithms/$DIR/solutions/solutions.go" "$TMP/$DIR/"
+sed "s/^package $PKG\$/package solutions/" "interview/algorithms/$DIR/problems_test.go" > "$TMP/$DIR/solutions_test.go"
 (cd "$TMP" && go test -count=1 "./$DIR/")
 ```
 
@@ -183,12 +225,19 @@ sed "s/^package $PKG\$/package solutions/" "algorithms/$DIR/problems_test.go" > 
 
 木やグラフで使う型（`TreeNode` など）は、そのテーマの `problems.go` に定義します。
 
-## アルゴリズム以外の分野
+## 面接トラックのその他の分野
 
-**フロントエンド教材（`frontend/`）を作るときは、先に [frontend/PLAN.md](frontend/PLAN.md) を読んでください。**
-形式・検証手順・進捗・次にやることがまとまっています（アルゴリズム教材とは形式が違います）。
+`interview/tech-talk/` と `interview/system-design/` は、まだ目次だけです。
+形式がまだ決まっていないので、**作り始める前に形式をユーザーに相談してください**。
+`tech-talk/` は「口頭で説明する練習」に絞ります（実装しながら学ぶ部分は `go-api/` で扱う）。
+`interview/live-coding/README.md` は完成しています。チートシートに追記する程度にとどめてください。
 
-`go-knowledge/` と `system-design/` は、まだ目次だけです。
-形式がまだ決まっていないので、**作り始める前に形式をユーザーに相談してください**
-（例: 一問一答 + 解説、`go test` で挙動を確かめるコード付き、など）。
-`live-coding/README.md` は完成しています。チートシートに追記する程度にとどめてください。
+## フロントエンドのトラック
+
+**作る前に [frontend/PLAN.md](frontend/PLAN.md) を読んでください。**
+ロードマップ・形式・検証手順・次にやることがまとまっています（アルゴリズム教材とは形式が違います）。
+
+## Go の実務トラック
+
+`go-api/` はまだ章の一覧だけです。ディレクトリ構成（モジュール、`compose.yaml`、章と API 本体の置き方）は、
+最初の章 `go-api/00_layout` を作るときにユーザーと決めます。決まったら、この節に手順を書き足してください。

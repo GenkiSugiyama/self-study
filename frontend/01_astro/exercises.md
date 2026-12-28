@@ -1,6 +1,7 @@
 # 01. Astro の基本: 問題
 
 解答は [answers.md](answers.md) にあります。まず自分の言葉で答えを書いてから見ましょう。
+自分の答えは、このファイルではなく `workbook/frontend/01_astro/answers.md` に書きます。
 
 ## コードを読む問題
 

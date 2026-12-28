@@ -147,7 +147,7 @@ func q4(n int) int {
 | `HasPairWithSum` | 足して target になる2つの数があるか | まず O(n²) で書く |
 
 ```bash
-go test -v ./algorithms/00_complexity/
+go test -v ./interview/algorithms/00_complexity/
 ```
 
 `HasPairWithSum` は、あえて素直な二重ループで書いてください。
