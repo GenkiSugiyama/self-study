@@ -107,7 +107,7 @@ for i := 0; i < len(s); i++ {
 | `FirstUniqueChar` | 最初の「1回しか出ない文字」の位置 | カウンタ | 時間 O(n) |
 
 ```bash
-go test -v ./algorithms/01_array_hashmap/
+go test -v ./interview/algorithms/01_array_hashmap/
 ```
 
 `TwoSum` は [00_complexity](../00_complexity/) の `HasPairWithSum` の改良版です。
