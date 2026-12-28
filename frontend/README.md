@@ -11,7 +11,7 @@
 - フレームワークのキャッチアップはまだ浅いので、基礎から段階を踏みたい
 
 各テーマは、トップの [README.md](../README.md) にある **5 つの段階**（読んで動かす → なぞって書く → 書いてレビューを受ける → 観点つきで読む → 自力でレビューする）で進めます。
-段階ごとのファイルの形式は `00_ts` で確定させる予定です。下の表は、それより前に作った `01_astro` の形式です。
+段階ごとのファイルの形式は [00_ts](00_ts/) で確定しました。下の表はテーマ共通のファイルです（`01_astro` は確定前に作ったので、段階 0・1 がまだありません）。
 
 ## 使い方
 
@@ -19,19 +19,20 @@
 
 | ファイル | 内容 |
 | --- | --- |
-| `README.md` | 解説。まずこれを読む |
-| `exercises.md` | 問題。**コードを読む問題**と**手を動かす課題** |
+| `README.md` | 解説。節ごとの「動かしてみよう」（段階 0）と、最後に「レビュー観点チェックリスト」 |
+| `exercises.md` | 問題。段階 0（確認クイズ）、段階 1（なぞって書く）、段階 2（仕様だけで書く）、実務で確かめる |
 | `answers.md` | 解答と解説。自分で考えてから見る |
-| `sample/` | 手を動かす課題で使う小さなプロジェクト（未完成の状態） |
-| `solutions/` | 手を動かす課題の模範解答（`sample/` から変わるファイルだけ） |
+| `sample/` | 動くプロジェクト。`workbook/frontend/<テーマ>/` にコピーして使う |
+| `solutions/` | 段階 1・2 の模範解答（`sample/` から変わるファイルだけ） |
 
 進め方:
 
-1. `README.md` を読む（目安 1〜1.5 時間）
-2. `exercises.md` の「コードを読む問題」を解く。**解答は `workbook/frontend/<テーマ>/answers.md` に書く**（`exercises.md` には書き込まない）。分からなければ README に戻る
-3. 「手を動かす課題」をやる。`sample/` を `workbook/frontend/<テーマ>/` にコピーして、そこで実装する。15〜30 分考えても進まなければ `solutions/` を見る
-4. `answers.md` で答え合わせをする
-5. 最後に、各 `exercises.md` の末尾にある「**実務で確かめる**」を、職場のリポジトリでやってみる
+1. `sample/` を `workbook/frontend/<テーマ>/` にコピーして、`npm install` する（各 README の「準備」）
+2. `README.md` を読みながら、「動かしてみよう」のファイルを実行する（段階 0）
+3. `exercises.md` の確認クイズを解く。**解答は `workbook/frontend/<テーマ>/answers.md` に書く**（`exercises.md` には書き込まない）
+4. 段階 1・2 を `workbook/` で実装し、`npm test` で採点する。15〜30 分考えても進まなければ `solutions/` を見る
+5. 段階 2 のテストが通ったら、`/review-me` でレビューを受ける
+6. 最後に、`exercises.md` の末尾にある「**実務で確かめる**」を、職場のリポジトリでやってみる
    （職場のコードやデータは、このリポジトリに書き込まないこと）
 
 > 演習用のサンプルは `npm install` が必要です。Node のバージョンは各 `sample/package.json` の `engines` を見てください。
@@ -42,7 +43,7 @@
 
 | # | テーマ | 主な内容 | 状態 |
 | --- | --- | --- | --- |
-| 00 | モダン JavaScript と TypeScript の基礎 | モジュール、非同期（Promise / async・await）、型の付け方、`unknown` と型の絞り込み | 予定（**次に作る**） |
+| 00 | [モダン JavaScript と TypeScript の基礎](00_ts/) | モジュール、非同期（Promise / async・await）、型の付け方、`unknown` と型の絞り込み | ✅ 作成済み（段階 0〜2） |
 | 01 | [Astro の基本](01_astro/) | SSG、frontmatter、アイランドと `client:*`、`getStaticPaths`、レイアウトとスロット、CMS データの型付け | ✅ 作成済み（段階 0・1 を後で追加） |
 | 02 | Vue 3（Options API） | props / emits / computed / watch / slots、ライフサイクルと SSR、状態の共有、Astro との役割分担 | 予定 |
 | 03 | React の基礎 | コンポーネント、props と state、hooks、再レンダリングの仕組み、テスト（Vitest） | 予定 |
@@ -60,6 +61,12 @@
 
 できたらチェックを付けていきましょう（「解答を見ずにできた」なら ✅）。
 
+- 00 モダン JavaScript と TypeScript の基礎
+  - [ ] 段階 0: 確認クイズ（6 問）
+  - [ ] 段階 1: 1-1 `formatPrice` / 1-2 `loadAll` / 1-3 `isNewsItem`
+  - [ ] 段階 2: 2-1 `parseProducts` / 2-2 `getAllEntries`
+  - [ ] `/review-me` の must の指摘をすべて直した
+  - [ ] 実務で確かめる
 - 01 Astro の基本
   - [ ] コードを読む問題（6 問）
   - [ ] 課題 1: 商品詳細ページを `getStaticPaths` で生成する
