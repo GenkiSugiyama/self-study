@@ -24,7 +24,7 @@
 4. 不明点があれば作業を止めて質問する
 5. 指示されていないファイルは変更しない。`.env` は読まない・触らない
 6. テストをスキップしない（`t.Skip` を使わない）
-7. **`workbook/` は学習者のものなので、変更しない**（読むのはよい）
+7. **`workbook/` は学習者のものなので、変更しない**（読むのはよい）。`review-log.md` に追記するのは `/review-me` だけ
 8. **このリポジトリは公開されている。** 職場のコード、PR の内容、社内の名前・サービス名・リポジトリ名を、どのファイルにも書かない。
    実務の例が必要なときは、「CMS のデータを静的配信するマーケティングサイト」のような一般的な形にする
 9. 作業が終わったら、ユーザーに `/clear` を勧める
@@ -36,7 +36,9 @@
 ├── AGENTS.md          ← このファイル
 ├── CLAUDE.md          ← AGENTS.md を読み込むだけ
 ├── README.md          ← 全体像（3 トラック、週の配分、5 つの段階、workbook の使い方）
-├── review-log.md      ← 観点帳（学習者が受けた指摘を貯める）
+├── review-log.md      ← 観点帳（学習者が受けた指摘を貯める。/review-me が追記する）
+├── .claude/skills/review-me/SKILL.md ← 学習者のコードと解答をレビューする skill
+├── docs/review-comments.md ← レビューコメントの書き方
 ├── go.mod             ← module self-study（Go 1.24）。interview/ のアルゴリズムが使う
 ├── go-api/            ← Go の実務トラック（準備中）
 ├── frontend/          ← フロントエンドのトラック。作る前に frontend/PLAN.md を読む
@@ -50,7 +52,7 @@
 │   ├── live-coding/README.md
 │   ├── tech-talk/README.md      ← 準備中（目次のみ）
 │   └── system-design/README.md  ← 準備中（目次のみ）
-├── shadow-review/     ← 影のレビューの手順（準備中）
+├── shadow-review/     ← 影のレビューの手順とテンプレート
 └── workbook/          ← 学習者の解答と実装（エージェントは変更しない）
 ```
 
