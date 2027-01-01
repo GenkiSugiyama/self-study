@@ -42,7 +42,7 @@
 ├── .claude/skills/review-me/SKILL.md ← 学習者のコードと解答をレビューする skill
 ├── docs/review-comments.md ← レビューコメントの書き方
 ├── go.mod             ← module self-study（Go 1.24）。interview/ のアルゴリズムが使う
-├── go-api/            ← Go の実務トラック（準備中）
+├── go-api/            ← Go の実務トラック（ブックマーク管理 API）
 ├── frontend/          ← フロントエンドのトラック。作る前に frontend/PLAN.md を読む
 ├── interview/         ← 面接トラック
 │   ├── README.md      ← 使い方・ロードマップ・進捗チェック表
@@ -68,7 +68,7 @@ Go の実務とフロントエンドの各テーマは、次の 5 段階で組�
 
 - 各段階の終わりに「次に進む目安」を書く
 - 最初の数テーマは段階 0〜2 だけ作り、段階 3・4 は後から足す
-- **段階ごとのファイルの形式のお手本は `frontend/00_ts/`**（詳しくは `frontend/PLAN.md` の「1 テーマのファイル構成」）。Go の実務トラックも、これを土台に `go-api/00_layout` で決める
+- **段階ごとのファイルの形式のお手本は `frontend/00_ts/`**（詳しくは `frontend/PLAN.md` の「1 テーマのファイル構成」）。Go の実務トラックのお手本は `go-api/00_layout/`
 
 ### レビュー観点
 
@@ -243,5 +243,10 @@ sed "s/^package $PKG\$/package solutions/" "interview/algorithms/$DIR/problems_t
 
 ## Go の実務トラック
 
-`go-api/` はまだ章の一覧だけです。ディレクトリ構成（モジュール、`compose.yaml`、章と API 本体の置き方）は、
-最初の章 `go-api/00_layout` を作るときにユーザーと決めます。決まったら、この節に手順を書き足してください。
+[go-api/00_layout/](go-api/00_layout/) をお手本に、ブックマーク管理 API を章ごとに育てます。
+
+1. `go-api/NN_topic/` に解説とチェックリスト（README.md）、演習と次に進む目安（exercises.md）、解答と解説（answers.md）を置く。段階 0 は実行とクイズ、1 はヒントつきの穴埋め、2 は仕様とテストからの実装と `/review-me`。3・4 のレビュー課題は後から足す。
+2. `sample/` は前章までの `go-api/api/` を基に、動く例、TODO、採点用テストを置く。`solutions/` は差し替えるファイルだけを同じ相対パスで置く。過去の章を保存し、`go-api/api/` を今回の完成版に更新する。
+3. 各 `sample/` と `api/` はそれぞれ独立した `go.mod`（`example.com/bookmarks`）を持つ。起動は `cmd/api/`、内部実装は `internal/`。DB 導入時に完成版の `api/compose.yaml` と対応する教材を用意する。
+4. 学習者は 00 の初回のみコピーし、以降は `workbook/go-api/` で実装を続ける。各章で追加・変更するファイルを明示し、解答文は `workbook/go-api/NN_topic/answers.md` に書くよう案内する。エージェントは workbook を変更しない。
+5. `gofmt -l` で対象を確認し、各モジュールで `go vet ./...` と `go test -count=1 ./...` を実行する。初期状態は例が動いて未実装のテストが失敗すること、一時コピーに解答を段階ごとに適用すると対応するテストが通ること、完成版と一致することを確かめる。誤実装も一時コピーで検証する。
