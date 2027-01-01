@@ -8,7 +8,7 @@
 1. `workbook/go-api/` を別の場所にコピーすると、`bookmark` の import パスは変わりますか。どのファイルを見れば判断できますか。
 2. `cmd/api` を `cmd/show` に変えると、実行コマンドはどうなりますか。`internal` を `lib` に変えると、どの制限がなくなりますか。
 3. `bookmark_test` から同じディレクトリにある `bookmark` の非公開フィールドを読めますか。
-4. `httpapi → bookmark → format → httpapi` という import はビルドできますか。`format` が HTTP のステータスコードを決めている場合、どこに移しますか。
+4. `httpapi → bookmark → format → httpapi` の順に import しているコードはビルドできますか。`format` で HTTP のステータスコードを決めている場合、その処理をどこに移しますか。
 
 **次に進む目安**　`go list ./...` の出力を予想でき、公開範囲と import の制限を区別できること。
 
@@ -20,11 +20,11 @@
 
 1. 戻り値の `Bookmark{}` の中に `Title: title` と書きます。同じように `URL` に引数 `url` を入れましょう。
 2. `go test ./internal/bookmark -run '^TestNew$'` を実行します。
-3. 一度だけ代入する値を入れ替え、失敗メッセージから取り違えを見つけて戻してください。
+3. 試しに `Title` と `URL` に代入する値を入れ替えて、もう一度テストしてください。失敗メッセージから、どの値を取り違えたかを確かめて元に戻します。
 
 ### 1-2. 表示を分ける
 
-1. `bookmark.go` で `fmt` を import します。`Label` の中で `fmt.Sprintf` を使い、[main.go](sample/cmd/api/main.go) の書式から末尾の改行を除きます。値はレシーバー `b` のフィールドから取ります。
+1. `bookmark.go` で `fmt` を import します。[main.go](sample/cmd/api/main.go) の書式から末尾の改行を除き、`Label` の中でその書式を `fmt.Sprintf` に渡します。表示する値はレシーバー `b` のフィールドから取ります。
 2. `main.go` に `"example.com/bookmarks/internal/bookmark"` の import を追加します。`demo` で `bookmark.New` に元の見本の値を渡し、作った値の `Label()` を返します。
 3. `main` の本体を `fmt.Println(demo())` に置き換えます。改行はここだけで加えます。
 
@@ -55,7 +55,7 @@ go vet ./...
 
 ### 2-2. 設計を説明してレビューを受ける
 
-`main` と `bookmark` の担当範囲、一覧を外から壊せないようにした方法、その方法で件数に応じて増えるコストを解答に書きます。
+`main` と `bookmark` がそれぞれ何を担当するかを解答に書きます。取得した要素を書き換えても元の一覧が変わらないように、どんな工夫をしましたか。その方法では、件数が増えるとどんなコストが増えますか。
 `/review-me workbook/go-api/` でレビューを依頼し、基準に `go-api/00_layout/README.md` のチェックリストを指定してください。
 
 **次に進む目安**　全テストと静的解析が通り、指摘を直した後に、どのテストでその問題を検出できるか説明できること。
