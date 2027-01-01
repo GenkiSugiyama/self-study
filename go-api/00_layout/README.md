@@ -1,7 +1,7 @@
 # 00. プロジェクト構成
 
-ブックマークを 1 件表示するところから始めます。今は画面に出すだけですが、次章では HTTP で同じデータを返します。
-そのときに、端末への出力まで一緒に呼び出さずにブックマークを作れるよう、処理の置き場所を決めましょう。
+この章ではブックマークを 1 件作って端末に表示します。次章では同じデータを HTTP で返します。
+どちらでもブックマークを作る処理を使えるように、データを作る処理と端末に表示する処理を分けましょう。
 
 ## 準備
 
@@ -17,7 +17,7 @@ go run ./cmd/api
 
 すでに `workbook/go-api/` がある場合は、コピーを省いて手元の実装を確認してください。
 期待する出力は `Go <https://go.dev/>` です。以降、コマンドは `workbook/go-api/` で実行します。
-最初は `main` だけで表示でき、演習用の関数は未実装なのでテストは失敗します。
+最初は `main` だけで見本を表示できます。テストは演習用の関数を呼び出すので、それらの関数を実装するまでは失敗します。
 
 ## 1. モジュールはどこから始まるか
 
@@ -34,8 +34,8 @@ workbook/go-api/
     └── list_test.go
 ```
 
-**モジュール**は、依存するライブラリのバージョンなどを `go.mod` で管理する単位です。
-**パッケージ**は、同じディレクトリの Go ファイルをまとめてビルドする単位です。
+**モジュール**は依存するライブラリのバージョンなどを `go.mod` で管理する単位です。
+**パッケージ**は同じディレクトリの Go ファイルをまとめてビルドする単位です。
 たとえば `bookmark.go` と `list.go` はどちらも `package bookmark` なので、互いの型を import せずに使えます。
 
 ### 動かしてみよう
@@ -45,22 +45,22 @@ go env GOMOD
 go list ./...
 ```
 
-最初のコマンドで `workbook/go-api/go.mod` の絶対パスを確認します。次のコマンドは次の 2 行を出力します。
+`go env GOMOD` で `workbook/go-api/go.mod` の絶対パスを確認します。続いて `go list ./...` を実行すると、次の 2 行が表示されます。
 
 ```text
 example.com/bookmarks/cmd/api
 example.com/bookmarks/internal/bookmark
 ```
 
-先頭は `go.mod` の `module example.com/bookmarks`、残りはそこからの相対パスです。
-コピー先のフォルダ名は import パスに入りません。ルートの `go.mod` は別のモジュールなので、ルートで `go test ./...` を実行してもこの演習は採点されません。
+どちらの行も `go.mod` の `module` 行にある `example.com/bookmarks` で始まります。その後に続くのは、`go.mod` があるディレクトリから各パッケージへの相対パスです。
+コピー先のフォルダ名は import パスに入りません。リポジトリのルートにある `go.mod` は別のモジュールを定義しているので、ルートで `go test ./...` を実行してもこの演習は採点されません。
 
 ## 2. 起動とデータの操作を分ける
 
-[main.go](sample/cmd/api/main.go) の `package main` と `func main()` が実行プログラムの入口です。
+プログラムを起動すると、[main.go](sample/cmd/api/main.go) の `package main` にある `func main()` から処理が始まります。
 `cmd/api` はコマンドを置く慣習的な名前です。Go がこの名前を要求するわけではありません。
 
-いまは `main` が「見本の値を決める」「表示用の文字列を組み立てる」「端末に書く」をすべて担当しています。
+いまは `main` が見本の値を決め、表示用の文字列を組み立てて端末に出力しています。
 段階 1 では次のように分けます。
 
 | やりたいこと | 置き場所 | 理由 |
@@ -89,7 +89,7 @@ fmt.Println(b.Title)
 たとえば `Title` は公開、`title` は非公開です。非公開の名前も同じパッケージの別ファイルから使えます。
 [テスト](sample/internal/bookmark/bookmark_test.go) の `package bookmark_test` は外部テスト用の別パッケージで、利用者と同じ立場から公開された操作を確かめます。
 
-`internal` には Go が強制する別の制限があります。今回の `internal/bookmark` を import できるのは、`internal` の親である `example.com/bookmarks` 以下のパッケージです。
+`internal` という名前のディレクトリを使うと、Go はその中のパッケージをどこから import できるかも制限します。今回の `internal/bookmark` を import できるのは、`internal` の親である `example.com/bookmarks` 以下のパッケージです。
 外部の `example.com/other/cmd/api` からは、`New` が公開されていてもこのパッケージを import できません。
 
 ### 動かしてみよう
@@ -105,8 +105,8 @@ fmt.Println(b.Title)
 cmd/api  ──import──▶  internal/bookmark
 ```
 
-`bookmark` は呼び出し元を知る必要がありません。たとえば将来、`httpapi` が `bookmark` を使い、逆に `bookmark` が HTTP の応答を書くために `httpapi` を使うと、`httpapi → bookmark → httpapi` と一周します。
-Go はこの循環をビルド時に拒否します。データを返すところまでを `bookmark`、応答に変換する処理を `httpapi` に置けば、逆向きの import は不要です。
+たとえば、将来 `httpapi` から `bookmark` を使うとします。ここで `bookmark` からも HTTP の応答を書くために `httpapi` を使うと、`httpapi → bookmark → httpapi` と依存関係が一周します。
+このように import が循環するとビルドに失敗します。`bookmark` はデータを返し、`httpapi` がそのデータを HTTP の応答に変換するようにすれば、`bookmark` から `httpapi` を import せずに済みます。
 
 ### 動かしてみよう
 
@@ -124,7 +124,7 @@ go list -f '{{.Name}} -> {{.Imports}}' ./cmd/api ./internal/bookmark
 
 - [ ] `main` に文字列の組み立てや一覧の管理が残っていないか
 - [ ] `bookmark` が起動側や HTTP の都合に依存していないか
-- [ ] 一覧の内部フィールドが非公開で、取得した要素の変更が元の一覧に伝わらないか
+- [ ] 一覧の内部フィールドを非公開にしているか。取得した要素を書き換えても、元の一覧は変わらないか
 - [ ] ゼロ値、追加順、重複、別の一覧との独立性をテストしているか
 - [ ] `go run ./cmd/api` と `go test ./...` の両方で期待した結果になるか
 
